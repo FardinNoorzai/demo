@@ -1,0 +1,7 @@
+.git
+.idea
+.claude
+.cursor
+target
+*.iml
+HELP.md
