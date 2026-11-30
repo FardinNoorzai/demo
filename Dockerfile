@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1
+
 # Build stage
 FROM eclipse-temurin:25-jdk-alpine AS build
 WORKDIR /app
@@ -5,10 +7,12 @@ WORKDIR /app
 COPY mvnw .
 COPY .mvn .mvn
 COPY pom.xml .
-RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
+RUN --mount=type=cache,target=/root/.m2 \
+    chmod +x mvnw && ./mvnw -B -q dependency:go-offline
 
 COPY src src
-RUN ./mvnw -B -q -DskipTests package \
+RUN --mount=type=cache,target=/root/.m2 \
+    ./mvnw -B -q -DskipTests package \
     && mv target/*.jar /app/app.jar
 
 # Runtime stage
